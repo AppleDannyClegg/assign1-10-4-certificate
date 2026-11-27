@@ -86,6 +86,23 @@ The decompressed assign1-10-4.mps used has SHA-256
 The prices were found by a subgradient search over the Lagrangian dual; how they were found does not
 matter to the check.
 
+## A Lean 4 check of the algebra
+
+`Bound422.lean` is a Lean 4 file (Lean 4.35.0 with Mathlib) that states and proves, with no `sorry`
+and no added axiom, the argument of steps 1, 2 and 4 for an abstract instance of this shape:
+52 items, ten slots of sizes 5,5,5,5,5,5,5,5,6,6, integer data, real y. Its theorem `bound_422`
+says: if the prices sum to -24, no 5-item set S has `1048576*cost(S) - p(S)` below 40207670, and no
+6-item set has it below 60412859, then every feasible point has objective at least 422. Lean reports that it
+depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+What it does not do: it does not contain the 52 by 52 data of the MIPLIB instance or the
+certificate's prices, and it does not prove the two minima. Those are hypotheses of the theorem.
+They still rest on verify_pair.py and the solver runs listed below. So the algebra is
+machine-checked; the link to this particular instance is not yet.
+
+Checked with Lean v4.35.0 and Mathlib at commit 56a005855ea17e0b0958f73ec801ae140b0a1679: in a
+Lake project pinned to that revision, run `lake env lean Bound422.lean`.
+
 ## Checks done and not done
 
 - Done: the verifier above; a second checker written separately; a third, unpruned C enumeration.
