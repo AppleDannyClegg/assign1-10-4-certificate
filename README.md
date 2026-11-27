@@ -1,6 +1,6 @@
 # assign1-10-4: a certificate that the optimal value is 422
 
-Status: Prepared for submission to the MIPLIB maintainers. No one outside the producing group has reviewed this yet.
+Status: Reported to the MIPLIB maintainers on 27 November 2026. No one outside the producing group has reviewed this yet.
 
 ## Claim
 
@@ -43,7 +43,7 @@ Choose any integers p_1..p_52 and a scale D > 0. Every item is in exactly one gr
 
     D * sum_g cost(g) = sum_i p_i + sum_g ( D*cost(g) - sum_{i in g} p_i ).
 
-Let q5 be the minimum of D*cost(S) - p(S) over every 5-item set S, and q6 the same over every
+Let q5 be the minimum of `D*cost(S) - p(S)` over every 5-item set S, and q6 the same over every
 6-item set. A feasible point has eight groups of 5 and two of 6, so
 
     D * objective >= sum_i p_i + 8*q5 + 2*q6.
@@ -69,7 +69,7 @@ Only q5 and q6: that no 5-item set and no 6-item set is cheaper than claimed at 
 There are 2,598,960 five-sets and 20,358,520 six-sets.
 
 - verify_pair.py checks both by exhaustive branch and bound. Its pruning is sound because every pair
-  term D*(-a[r][j] - a[j][r]) is non-negative, which it asserts. It visits 2,462,958 nodes.
+  term `D*(-a[r][j] - a[j][r])` is non-negative, which it asserts. It visits 2,462,958 nodes.
 - It refuses altered certificates: q5 raised by one, q6 raised by one, and one price raised by one
   were each rejected.
 
@@ -98,7 +98,7 @@ matter to the check.
   absolute gap tolerances. The values: 40207670 for the 5-set, witness items (1,12,26,28,47), and
   60412859 for the 6-set, witness items (18,24,26,43,47,48). These are the certificate's q5 and q6.
   (With HiGHS's default relative gap of 1e-4 the 6-set run stops at a dual bound of 60412846; even
-  that gives -24 + 8*40207670 + 2*60412846 = 442487028 > 421*1048576 = 441450496, so 421 is
+  that gives `-24 + 8*40207670 + 2*60412846 = 442487028 > 421*1048576 = 441450496`, so 421 is
   excluded either way.)
 - Done: 10,000 random feasible partitions; sum_g cost(g) never exceeded the objective.
 - For scale: HiGHS on the whole instance, 4 threads, found a feasible value of 422 and reported a
